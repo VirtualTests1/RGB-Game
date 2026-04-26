@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" type="text/css" href="assets/style.css">
 	<title>Color Game</title>
 </head>
 <body>
 
 <div id="titleBar">
-	<h1>Color <span id="colorDisplay">RGB</span> Game</h1>
+	<h1>Color Game</h1>
+	<div id="rgbDisplay">RGB(0, 0, 0)</div>
 	<button id="sidebarToggle">☰</button>
 </div>
 
@@ -60,10 +63,19 @@
 	</div>
 	
 	<div id="colorPickerArea">
-		<canvas id="colorPicker"></canvas>
-		<div id="selectedColorInfo">
-			<div id="selectedColorPreview"></div>
-			<div id="selectedColorValue">RGB(0, 0, 0)</div>
+		<div id="pickerWrapper">
+			<canvas id="colorPicker"></canvas>
+			<canvas id="hueSlider"></canvas>
+		</div>
+		<div id="colorInfoArea">
+			<div id="targetColorInfo">
+				<label>Target Color HEX:</label>
+				<input type="text" id="targetHexInput" value="#000000" maxlength="7">
+			</div>
+			<div id="selectedColorInfo">
+				<div id="selectedColorPreview"></div>
+				<div id="selectedColorValue">RGB(0, 0, 0)</div>
+			</div>
 		</div>
 	</div>
 	

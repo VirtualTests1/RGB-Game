@@ -4,46 +4,61 @@
 	box-sizing: border-box;
 }
 
+:root {
+	--text-color-light: #ffffff;
+	--text-color-dark: #1a1a1a;
+	--bg-sidebar: #2d2d2d;
+	--bg-picker: #252525;
+	--bg-body: #1a1a1a;
+	--accent-color: #4682b4;
+	--border-color: #404040;
+}
+
 body {
-	background: #1a1a1a;
+	background: var(--bg-body);
 	margin: 0;
-	font-family: "Segoe UI", "Montserrat", "Avenir", sans-serif;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	min-height: 100vh;
 	transition: background-color 0.6s ease;
+	overflow: hidden;
 }
 
 #titleBar {
-	color: white;
+	color: var(--text-color-light);
 	text-align: center;
-	background: #4682b4;
+	background: var(--accent-color);
 	margin: 0;
 	font-weight: normal;
-	padding: 15px 20px;
+	padding: 12px 20px;
 	display: flex;
+	flex-direction: column;
 	justify-content: center;
 	align-items: center;
 	position: relative;
 	transition: background-color 0.6s ease;
+	flex-shrink: 0;
 }
 
 #titleBar h1 {
 	font-weight: 300;
 	text-transform: uppercase;
 	line-height: 1.2;
-	font-size: 1.5em;
+	font-size: 1.4em;
 	letter-spacing: 2px;
+	margin-bottom: 5px;
 }
 
-#colorDisplay {
-	font-size: 1.2em;
+#rgbDisplay {
+	font-size: 1.1em;
 	font-weight: 600;
-	display: inline-block;
-	margin: 0 8px;
+	letter-spacing: 1px;
 }
 
 #sidebarToggle {
 	position: absolute;
 	left: 20px;
+	top: 50%;
+	transform: translateY(-50%);
 	background: rgba(255, 255, 255, 0.2);
 	border: none;
 	color: white;
@@ -60,17 +75,18 @@ body {
 
 #mainContainer {
 	display: flex;
-	min-height: calc(100vh - 60px);
+	height: calc(100vh - 80px);
 	position: relative;
+	overflow: hidden;
 }
 
 #sidebar {
 	position: fixed;
 	left: 0;
-	top: 60px;
-	height: calc(100vh - 60px);
+	top: 80px;
+	height: calc(100vh - 80px);
 	width: 280px;
-	background: #2d2d2d;
+	background: var(--bg-sidebar);
 	z-index: 100;
 	transition: transform 0.3s ease;
 	overflow-y: auto;
@@ -90,8 +106,8 @@ body {
 	font-weight: 500;
 	margin-bottom: 20px;
 	padding-bottom: 10px;
-	border-bottom: 1px solid #404040;
-	color: #ffffff;
+	border-bottom: 1px solid var(--border-color);
+	color: var(--text-color-light);
 }
 
 .settingGroup {
@@ -108,7 +124,7 @@ body {
 #reset {
 	width: 100%;
 	padding: 12px;
-	background: #4682b4;
+	background: var(--accent-color);
 	color: white;
 	border: none;
 	border-radius: 4px;
@@ -117,6 +133,7 @@ body {
 	transition: background 0.3s ease;
 	text-transform: uppercase;
 	letter-spacing: 1px;
+	font-family: inherit;
 }
 
 #reset:hover {
@@ -131,7 +148,7 @@ body {
 .modeButtons .mode {
 	flex: 1;
 	padding: 8px;
-	background: #404040;
+	background: var(--border-color);
 	color: #b0b0b0;
 	border: none;
 	border-radius: 4px;
@@ -140,15 +157,16 @@ body {
 	transition: all 0.3s ease;
 	text-transform: uppercase;
 	letter-spacing: 0.5px;
+	font-family: inherit;
 }
 
 .modeButtons .mode:hover {
 	background: #505050;
-	color: #ffffff;
+	color: var(--text-color-light);
 }
 
 .modeButtons .mode.selected {
-	background: #4682b4;
+	background: var(--accent-color);
 	color: white;
 }
 
@@ -171,7 +189,7 @@ body {
 	width: 100%;
 	height: 6px;
 	-webkit-appearance: none;
-	background: #404040;
+	background: var(--border-color);
 	border-radius: 3px;
 	outline: none;
 }
@@ -180,7 +198,7 @@ body {
 	-webkit-appearance: none;
 	width: 16px;
 	height: 16px;
-	background: #4682b4;
+	background: var(--accent-color);
 	border-radius: 50%;
 	cursor: pointer;
 	transition: background 0.3s ease;
@@ -193,10 +211,10 @@ body {
 #message {
 	margin-top: 20px;
 	padding: 12px;
-	background: #404040;
+	background: var(--border-color);
 	border-radius: 4px;
 	text-align: center;
-	color: #ffffff;
+	color: var(--text-color-light);
 	min-height: 40px;
 	display: flex;
 	align-items: center;
@@ -205,37 +223,95 @@ body {
 
 #colorPickerArea {
 	flex: 0 0 auto;
-	padding: 20px;
+	padding: 15px;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 15px;
-	background: #252525;
+	background: var(--bg-picker);
+	transition: background-color 0.6s ease;
+	overflow-y: auto;
+	flex-shrink: 0;
+}
+
+#pickerWrapper {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
 }
 
 #colorPicker {
-	border: 1px solid #404040;
+	border: 1px solid var(--border-color);
 	border-radius: 4px;
 	cursor: crosshair;
 	background: linear-gradient(to bottom, hsl(0, 0%, 50%), hsl(0, 0%, 0%));
+}
+
+#hueSlider {
+	width: 30px;
+	border: 1px solid var(--border-color);
+	border-radius: 4px;
+	cursor: ns-resize;
+}
+
+#colorInfoArea {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+}
+
+#targetColorInfo {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: var(--bg-sidebar);
+	padding: 10px 15px;
+	border-radius: 4px;
+	border: 1px solid var(--border-color);
+}
+
+#targetColorInfo label {
+	color: #b0b0b0;
+	font-size: 0.9em;
+	white-space: nowrap;
+}
+
+#targetHexInput {
+	flex: 1;
+	padding: 6px 10px;
+	background: var(--border-color);
+	border: 1px solid #505050;
+	border-radius: 4px;
+	color: var(--text-color-light);
+	font-family: monospace;
+	font-size: 0.95em;
+	text-align: center;
+	outline: none;
+	transition: border-color 0.3s ease;
+}
+
+#targetHexInput:focus {
+	border-color: var(--accent-color);
 }
 
 #selectedColorInfo {
 	display: flex;
 	align-items: center;
 	gap: 15px;
-	background: #2d2d2d;
+	background: var(--bg-sidebar);
 	padding: 10px 15px;
 	border-radius: 4px;
-	border: 1px solid #404040;
+	border: 1px solid var(--border-color);
 }
 
 #selectedColorPreview {
 	width: 40px;
 	height: 40px;
 	border-radius: 4px;
-	border: 2px solid #404040;
+	border: 2px solid var(--border-color);
 	background: #000000;
+	flex-shrink: 0;
 }
 
 #selectedColorValue {
@@ -253,7 +329,8 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 20px;
+	padding: 15px;
+	overflow: auto;
 }
 
 #container {
@@ -261,12 +338,15 @@ body {
 	width: 100%;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 2%;
+	gap: 10px;
+	justify-content: center;
 }
 
 .square {
-	width: 32%;
-	padding-bottom: 32%;
+	width: calc(33.333% - 10px);
+	padding-bottom: calc(33.333% - 10px);
+	max-width: 180px;
+	max-height: 180px;
 	background: #800080;
 	border-radius: 12%;
 	transition: all 0.6s ease;
@@ -274,10 +354,11 @@ body {
 	position: relative;
 	opacity: 1;
 	transform: scale(1);
+	flex-shrink: 0;
 }
 
 .square:hover {
-	transform: scale(1.02);
+	transform: scale(1.05);
 }
 
 .square.hidden {
@@ -287,39 +368,156 @@ body {
 .square.faded {
 	opacity: 0;
 	transform: scale(0.8);
+	pointer-events: none;
 }
 
-.correctBackground {
-	background-color: inherit;
+.titleBar-dark {
+	color: var(--text-color-light) !important;
+}
+
+.titleBar-dark #rgbDisplay,
+.titleBar-dark h1 {
+	color: var(--text-color-light) !important;
+}
+
+.titleBar-dark #sidebarToggle {
+	background: rgba(0, 0, 0, 0.2);
+	color: var(--text-color-light) !important;
+}
+
+.titleBar-dark #sidebarToggle:hover {
+	background: rgba(0, 0, 0, 0.3);
+}
+
+.titleBar-light {
+	color: var(--text-color-dark) !important;
+}
+
+.titleBar-light #rgbDisplay,
+.titleBar-light h1 {
+	color: var(--text-color-dark) !important;
+}
+
+.titleBar-light #sidebarToggle {
+	background: rgba(0, 0, 0, 0.1);
+	color: var(--text-color-dark) !important;
+}
+
+.titleBar-light #sidebarToggle:hover {
+	background: rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-light {
+	background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.sidebar-light .sidebarContent {
+	color: var(--text-color-dark) !important;
+}
+
+.sidebar-light h3 {
+	color: var(--text-color-dark) !important;
+	border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.sidebar-light .settingGroup label {
+	color: #606060 !important;
+}
+
+.sidebar-light #reset {
+	background: var(--accent-color);
+}
+
+.sidebar-light .modeButtons .mode {
+	background: #f0f0f0;
+	color: #606060;
+}
+
+.sidebar-light .modeButtons .mode:hover {
+	background: #e0e0e0;
+	color: var(--text-color-dark);
+}
+
+.sidebar-light .sliderControl span {
+	color: #606060 !important;
+}
+
+.sidebar-light #message {
+	background: #f0f0f0;
+	color: var(--text-color-dark);
 }
 
 @media (max-width: 900px) {
 	#mainContainer {
 		flex-direction: column;
+		height: auto;
+		min-height: calc(100vh - 80px);
 	}
 	
 	#colorPickerArea {
 		flex-direction: row;
 		flex-wrap: wrap;
 		justify-content: center;
+		overflow: visible;
+	}
+	
+	#pickerWrapper {
+		flex-direction: row;
+	}
+	
+	#colorInfoArea {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
 	}
 	
 	#sidebar {
-		width: 250px;
+		width: 260px;
+	}
+	
+	.square {
+		width: calc(50% - 10px);
+		padding-bottom: calc(50% - 10px);
+		max-width: 200px;
+		max-height: 200px;
 	}
 }
 
 @media (max-width: 600px) {
-	#titleBar h1 {
-		font-size: 1.2em;
+	#titleBar {
+		padding: 10px 15px;
 	}
 	
-	#colorDisplay {
-		font-size: 1em;
+	#titleBar h1 {
+		font-size: 1.1em;
+	}
+	
+	#rgbDisplay {
+		font-size: 0.95em;
+	}
+	
+	#sidebarToggle {
+		left: 10px;
+		font-size: 1.2em;
+		padding: 4px 8px;
+	}
+	
+	#colorPickerArea {
+		padding: 10px;
+	}
+	
+	#gameArea {
+		padding: 10px;
+	}
+	
+	#container {
+		gap: 8px;
 	}
 	
 	.square {
-		width: 48%;
-		padding-bottom: 48%;
+		width: calc(50% - 8px);
+		padding-bottom: calc(50% - 8px);
+		max-width: 150px;
+		max-height: 150px;
 	}
 }
