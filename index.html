@@ -1,36 +1,103 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="stylesheet" type="text/css" href="assets/style.css">
 	<title>Color Game</title>
-
-
 </head>
 <body>
 
-<h1>The Great 
-	<br>
-	<span id="colorDisplay">RGB</span> 
-	<br>
-	Color Game</h1>
-
-<div id="stripe">
-	<button id="reset">New Colors</button>
-	<span id="message"></span>
-	<button class="mode">Easy</button>
-	<button class="mode selected">Hard</button>
+<div id="titleBar">
+	<h1>Color Game</h1>
+	<div id="rgbDisplay">RGB(0, 0, 0)</div>
+	<button id="sidebarToggle">☰</button>
 </div>
 
-<div id="container">
-	<div class="square"></div>
-	<div class="square"></div>
-	<div class="square"></div>
-	<div class="square"></div>
-	<div class="square"></div>
-	<div class="square"></div>
+<div id="mainContainer">
+	<div id="sidebar" class="collapsed">
+		<div class="sidebarContent">
+			<h3>Settings</h3>
+			
+			<div class="settingGroup">
+				<button id="reset">New Colors</button>
+			</div>
+			
+			<div class="settingGroup">
+				<label>Difficulty</label>
+				<div class="modeButtons">
+					<button class="mode" data-mode="easy">Easy</button>
+					<button class="mode selected" data-mode="hard">Hard</button>
+					<button class="mode" data-mode="custom">Custom</button>
+				</div>
+			</div>
+			
+			<div class="settingGroup" id="customSettings" style="display: none;">
+				<label>Custom Settings</label>
+				<div class="sliderControl">
+					<span>Number of Squares: <span id="squareCountDisplay">6</span></span>
+					<input type="range" id="squareCount" min="4" max="12" value="6">
+				</div>
+				<div class="sliderControl">
+					<span>Similar Colors Count: <span id="similarCountDisplay">3</span></span>
+					<input type="range" id="similarCount" min="3" max="5" value="3">
+				</div>
+			</div>
+			
+			<div class="settingGroup">
+				<div class="sliderControl">
+					<span>Max Wrong Attempts: <span id="maxWrongDisplay">3</span></span>
+					<input type="range" id="maxWrong" min="1" max="10" value="3">
+				</div>
+			</div>
+			
+			<div class="settingGroup">
+				<div class="sliderControl">
+					<span>Color Picker Size: <span id="pickerSizeDisplay">200</span>px</span>
+					<input type="range" id="pickerSize" min="150" max="300" value="200">
+				</div>
+			</div>
+			
+			<div id="message"></div>
+		</div>
+	</div>
+	
+	<div id="colorPickerArea">
+		<div id="pickerWrapper">
+			<canvas id="colorPicker"></canvas>
+			<canvas id="hueSlider"></canvas>
+		</div>
+		<div id="colorInfoArea">
+			<div id="targetColorInfo">
+				<label>Target Color HEX:</label>
+				<input type="text" id="targetHexInput" value="#000000" maxlength="7">
+			</div>
+			<div id="selectedColorInfo">
+				<div id="selectedColorPreview"></div>
+				<div id="selectedColorValue">RGB(0, 0, 0)</div>
+			</div>
+		</div>
+	</div>
+	
+	<div id="gameArea">
+		<div id="container">
+			<div class="square"></div>
+			<div class="square"></div>
+			<div class="square"></div>
+			<div class="square"></div>
+			<div class="square"></div>
+			<div class="square"></div>
+			<div class="square hidden"></div>
+			<div class="square hidden"></div>
+			<div class="square hidden"></div>
+			<div class="square hidden"></div>
+			<div class="square hidden"></div>
+			<div class="square hidden"></div>
+		</div>
+	</div>
 </div>
 
-	<script type="text/javascript" src="assets/script2.js"></script>
+<script type="text/javascript" src="assets/script2.js"></script>
 
 </body>
 </html>
