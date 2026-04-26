@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 	<link rel="stylesheet" type="text/css" href="assets/style.css">
 	<title>Color Game</title>
 </head>
@@ -10,7 +10,10 @@
 
 <div id="titleBar">
 	<h1>Color Game</h1>
-	<div id="rgbDisplay">RGB(0, 0, 0)</div>
+	<div id="titleRow2">
+		<span id="rgbDisplay">RGB(0, 0, 0)</span>
+		<span id="statusMessage"></span>
+	</div>
 	<button id="sidebarToggle">☰</button>
 </div>
 
@@ -57,8 +60,6 @@
 					<input type="range" id="pickerSize" min="150" max="300" value="200">
 				</div>
 			</div>
-			
-			<div id="message"></div>
 		</div>
 	</div>
 	
@@ -68,13 +69,13 @@
 			<canvas id="hueSlider"></canvas>
 		</div>
 		<div id="colorInfoArea">
-			<div id="targetColorInfo">
-				<label>Target Color HEX:</label>
-				<input type="text" id="targetHexInput" value="#000000" maxlength="7">
+			<div id="pickerColorInfo">
+				<label>Picker Color HEX:</label>
+				<input type="text" id="pickerHexInput" value="#808080" maxlength="7">
 			</div>
 			<div id="selectedColorInfo">
 				<div id="selectedColorPreview"></div>
-				<div id="selectedColorValue">RGB(0, 0, 0)</div>
+				<div id="selectedColorValue">RGB(128, 128, 128)</div>
 			</div>
 		</div>
 	</div>
